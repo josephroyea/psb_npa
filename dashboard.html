@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PSB NPA Recovery | Business Ranking</title>
+<style>
+:root{--navy:#101d36;--navy2:#172947;--gold:#e7b85c;--teal:#39b7a2;--ink:#17243a;--muted:#718096;--bg:#f3f5f9;--line:#e3e8f0;--white:#fff;--red:#d96b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),#253d61);color:white;padding:34px max(22px,calc((100vw - 1200px)/2));}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.1;margin:8px 0}header p{color:#d4deed;margin:10px 0 0;max-width:760px}
+main{max-width:1200px;margin:24px auto;padding:0 20px 45px}
+.toolbar{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.pill{border:1px solid #dce3ed;background:white;border-radius:999px;padding:8px 13px;color:#46566d;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 18px #17243a08}
+.metric small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px;font-size:10px}
+.metric strong{display:block;font-size:27px;margin:5px 0 0;color:var(--navy)}
+.metric span{font-size:12px;color:var(--muted)}
+.section{margin-top:22px}.section h2{font-size:18px;margin:0 0 12px;color:var(--navy)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:#728098;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #edf0f5}tr:last-child td{border:0}
+.rank{display:inline-grid;place-items:center;background:#f7edda;color:#93661e;width:25px;height:25px;border-radius:8px;font-weight:800}
+.barrow{display:grid;grid-template-columns:145px 1fr 75px;gap:10px;align-items:center;margin:13px 0;font-size:12px}
+.track{height:11px;background:#edf1f6;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#244a70,var(--teal));border-radius:20px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.insights h3{font-size:14px;margin:0 0 6px}.insights p{font-size:13px;color:#617087;margin:0}
+footer{margin-top:22px;color:#8390a3;font-size:11px}
+select{padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink)}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.insights{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 65px}}
+</style></head><body>
+<header><div class="eyebrow">Banking intelligence • India • FY 2025–26</div><h1>NPA Recovery Management</h1>
+<p>Public Sector Banks | Comparative performance dashboard with a Business Ranking visual system. Ranking is based on FY26 gross NPA exposure among the five selected banks.</p></header>
+<main>
+<div class="toolbar"><span class="pill">Reporting date: 31 March 2026</span><label class="pill">Metric view&nbsp; <select id="metric"><option value="recovery_fy2025_26_cr">FY26 recovery amount</option><option value="gnpa_mar_2026_cr">Gross NPA balance</option><option value="fy26_recovery_to_mar25_gnpa_pct">Recovery / opening GNPA proxy</option></select></label></div>
+<div class="grid" id="kpis"></div>
+<div class="section two">
+<div class="card"><h2>Business ranking • selected banks</h2><div id="bars"></div><p class="note">Change the metric selector to compare recovery amount, closing GNPA exposure or the indicative recovery-to-opening-GNPA ratio.</p></div>
+<div class="card"><h2>Three-year GNPA movement</h2><div id="trend"></div><p class="note">Balances are point-in-time gross NPA stocks, ₹ crore. A lower balance is not, by itself, proof of stronger cash recovery.</p></div>
+</div>
+<div class="section card"><h2>Comparative scorecard</h2><div style="overflow-x:auto"><table><thead><tr><th>Rank*</th><th>Bank</th><th>GNPA Mar-24</th><th>GNPA Mar-25</th><th>GNPA Mar-26</th><th>Recovery FY26</th><th>GNPA change 24–26</th></tr></thead><tbody id="table"></tbody></table></div><p class="note">*Rank shown here is by FY26 gross NPA balance, descending. ₹ crore. Recovery amounts are as reported in the parliamentary annexure.</p></div>
+<div class="section"><h2>Management insights</h2><div class="insights">
+<div class="card"><h3>1. Scale versus efficiency</h3><p>SBI has the largest exposure and highest FY26 recovery amount in this sample. Absolute recovery must be normalized before comparing execution efficiency.</p></div>
+<div class="card"><h3>2. Portfolio cleanup</h3><p>Canara Bank's gross NPA stock declined materially across the period. Validate whether this came from cash recovery, upgrades, write-offs or other movements.</p></div>
+<div class="card"><h3>3. Persistent concentration</h3><p>PNB remains the second-largest exposure in the sample. Focus on large-ticket, sector-concentrated and ageing accounts alongside fresh slippage prevention.</p></div>
+</div></div>
+<div class="section card"><h2>Recovery improvement priorities</h2><ol><li>Segment accounts by amount, ageing, security cover, borrower viability and legal stage.</li><li>Introduce a 30/60/90-day early-warning and resolution workflow before accounts become deeply overdue.</li><li>Set separate targets for cash recovery, upgrades, written-off-account recovery and technical write-offs.</li><li>Use SARFAESI, IBC, DRT and negotiated settlements according to expected net present recovery, cost and time.</li><li>Track branch/region/sector vintage cohorts; review slippages and re-defaults, not only headline recovery.</li><li>Strengthen collateral valuation, title diligence, forensic review and accountability with fair borrower treatment.</li></ol></div>
+<footer>Sources and methodology: see README.md and docs/research_report.md. Indicative proxy is not an official recovery rate. This dashboard is an analytical learning project, not investment advice.</footer>
+</main>
+<script>
+const D=[{"bank": "State Bank of India", "gnpa_mar_2024_cr": 84276, "gnpa_mar_2025_cr": 76880, "gnpa_mar_2026_cr": 73452, "recovery_fy2023_24_cr": 15169, "recovery_fy2024_25_cr": 14250, "recovery_fy2025_26_cr": 16925, "gnpa_change_2024_26_pct": -12.843514167734583, "recovery_change_2024_26_pct": 11.576241017865385, "fy26_recovery_to_mar25_gnpa_pct": 22.014828303850155}, {"bank": "Punjab National Bank", "gnpa_mar_2024_cr": 56343, "gnpa_mar_2025_cr": 44082, "gnpa_mar_2026_cr": 37124, "recovery_fy2023_24_cr": 13206, "recovery_fy2024_25_cr": 9931, "recovery_fy2025_26_cr": 9658, "gnpa_change_2024_26_pct": -34.110714729425126, "recovery_change_2024_26_pct": -26.8665757988793, "fy26_recovery_to_mar25_gnpa_pct": 21.909169275441222}, {"bank": "Union Bank of India", "gnpa_mar_2024_cr": 43098, "gnpa_mar_2025_cr": 35350, "gnpa_mar_2026_cr": 30401, "recovery_fy2023_24_cr": 11277, "recovery_fy2024_25_cr": 9236, "recovery_fy2025_26_cr": 8400, "gnpa_change_2024_26_pct": -29.460763840549443, "recovery_change_2024_26_pct": -25.512104283054004, "fy26_recovery_to_mar25_gnpa_pct": 23.762376237623762}, {"bank": "Bank of Baroda", "gnpa_mar_2024_cr": 31834, "gnpa_mar_2025_cr": 27835, "gnpa_mar_2026_cr": 27059, "recovery_fy2023_24_cr": 7199, "recovery_fy2024_25_cr": 7756, "recovery_fy2025_26_cr": 6777, "gnpa_change_2024_26_pct": -14.999685870452971, "recovery_change_2024_26_pct": -5.861925267398249, "fy26_recovery_to_mar25_gnpa_pct": 24.34704508712053}, {"bank": "Canara Bank", "gnpa_mar_2024_cr": 40605, "gnpa_mar_2025_cr": 31530, "gnpa_mar_2026_cr": 22740, "recovery_fy2023_24_cr": 9095, "recovery_fy2024_25_cr": 9521, "recovery_fy2025_26_cr": 8083, "gnpa_change_2024_26_pct": -43.9970446989287, "recovery_change_2024_26_pct": -11.126992853216056, "fy26_recovery_to_mar25_gnpa_pct": 25.63590231525531}];
+const fmt=n=>new Intl.NumberFormat('en-IN',{maximumFractionDigits:1}).format(n);
+const cr=n=>'₹'+fmt(n)+' cr';
+const sum=k=>D.reduce((a,b)=>a+b[k],0);
+const gnpa26=sum('gnpa_mar_2026_cr'), rec26=sum('recovery_fy2025_26_cr');
+document.getElementById('kpis').innerHTML=[
+['Combined GNPA • Mar 2026',cr(gnpa26),'Five-bank sample'],
+['FY26 reported recovery',cr(rec26),'Five-bank sample'],
+['Largest GNPA exposure',D.slice().sort((a,b)=>b.gnpa_mar_2026_cr-a.gnpa_mar_2026_cr)[0].bank,'SBI'],
+['Lowest GNPA balance',D.slice().sort((a,b)=>a.gnpa_mar_2026_cr-b.gnpa_mar_2026_cr)[0].bank,'Among selected banks']
+].map(x=>`<div class="card metric"><small>${x[0]}</small><strong>${x[1]}</strong><span>${x[2]}</span></div>`).join('');
+function renderBars(){
+ const k=document.getElementById('metric').value;
+ const sorted=[...D].sort((a,b)=>b[k]-a[k]), max=Math.max(...sorted.map(x=>x[k]));
+ document.getElementById('bars').innerHTML=sorted.map((x,i)=>`<div class="barrow"><span><b>${i+1}.</b> ${x.bank}</span><div class="track"><div class="fill" style="width:${x[k]/max*100}%"></div></div><b>${k.includes('pct')?fmt(x[k])+'%':fmt(x[k])}</b></div>`).join('');
+}
+document.getElementById('metric').addEventListener('change',renderBars);renderBars();
+const sorted=[...D].sort((a,b)=>b.gnpa_mar_2026_cr-a.gnpa_mar_2026_cr);
+document.getElementById('table').innerHTML=sorted.map((x,i)=>`<tr><td><span class="rank">${i+1}</span></td><td><b>${x.bank}</b></td><td>${fmt(x.gnpa_mar_2024_cr)}</td><td>${fmt(x.gnpa_mar_2025_cr)}</td><td>${fmt(x.gnpa_mar_2026_cr)}</td><td>${fmt(x.recovery_fy2025_26_cr)}</td><td>${fmt(x.gnpa_change_2024_26_pct)}%</td></tr>`).join('');
+document.getElementById('trend').innerHTML=D.map(x=>`<div style="margin:12px 0"><b style="font-size:12px">${x.bank}</b><div style="display:flex;gap:6px;margin-top:5px">${[['24',x.gnpa_mar_2024_cr],['25',x.gnpa_mar_2025_cr],['26',x.gnpa_mar_2026_cr]].map(z=>`<span style="flex:1;background:#edf1f6;border-radius:6px;padding:6px;text-align:center;font-size:11px">${z[0]}<br><b>${fmt(z[1])}</b></span>`).join('')}</div></div>`).join('');
+</script></body></html>
